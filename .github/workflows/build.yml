@@ -41,6 +41,8 @@ jobs:
     steps:
       - name: Setup version
         run: echo "VERSION=${{ needs.dockerize.outputs.version }}" >> $GITHUB_ENV
+      - name: Log in to registry
+        run: echo "${{ secrets.CI_REGISTRY_TOKEN }}" | docker login docker.n-apos.com -u ${{ secrets.CI_REGISTRY_USER }} --password-stdin
       - name: Push as current version
         run: docker push docker.n-apos.com/workshops-resto:$VERSION
       - name: Push as latest

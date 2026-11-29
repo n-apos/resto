@@ -33,6 +33,9 @@ jobs:
       - name: Pull latest repository changes
         run: |
           ssh ${{ vars.DEPLOYMENT_HOST }} 'cd ~/${{ vars.DEPLOYMENT_PATH }} && git pull --rebase'
+      - name: Log in to registry on deploy host
+        run: |
+          ssh ${{ vars.DEPLOYMENT_HOST }} "echo '${{ secrets.DEPLOY_REGISTRY_TOKEN }}' | docker login docker.n-apos.com -u ${{ secrets.DEPLOY_REGISTRY_USER }} --password-stdin"
       - name: Pull latest images
         run: |
           ssh ${{ vars.DEPLOYMENT_HOST }} 'cd ~/${{ vars.DEPLOYMENT_PATH }} && docker compose pull'
